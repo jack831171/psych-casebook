@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i2k6zzQGXFKvWmG5EOw3qzj750C3BwI+g5irO87ltX8='; style-src 'sha256-sbwuACIkUeBjfyolUml9l75TjtdL8bH1T5c3tbxozXs='; connect-src 'none'; img-src data:; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <title>精神科情境工作台 · Psych Casebook</title>
+  <style>:root {
+  font-family: Inter, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color: #182e2b;
+  background: #f5f7f5;
+  --ink: #182e2b;
+  --sub: #52655f;
+  --edge: #d4ded8;
+  --paper: #fff;
+  --teal: #145548;
+  --rail: #123e36;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, textarea, select { font: inherit; }
+button, summary, select { cursor: pointer; }
+button, a, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #ab6819; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; top: .5rem; left: .5rem; z-index: 3; background: white; padding: .7rem; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 15.25rem minmax(0, 1fr); align-items: start; }
+.rail { min-height: 100vh; height: 100dvh; position: sticky; top: 0; display: flex; flex-direction: column; background: var(--rail); color: #e8f3ea; padding: 2.7rem 1.25rem 1.6rem; }
+.identity { display: flex; align-items: center; gap: .78rem; padding: 0 .35rem 2.6rem; }
+.identity strong { font-family: Georgia, "Times New Roman", serif; display: block; font-size: 1.24rem; font-weight: 500; letter-spacing: -.045em; color: #fff; }
+.identity div > span { font-size: .78rem; display: block; margin-top: .25rem; letter-spacing: .07em; color: #b9cec3; }
+.brand-icon { flex: 0 0 2.25rem; height: 2.25rem; display: block; position: relative; border-radius: 50%; background: #c5e2c0; }
+.brand-icon::before, .brand-icon::after { content: ""; position: absolute; background: var(--rail); border-radius: 2px; }
+.brand-icon::before { width: 1.05rem; height: .36rem; top: calc(50% - .18rem); left: calc(50% - .525rem); }
+.brand-icon::after { height: 1.05rem; width: .36rem; left: calc(50% - .18rem); top: calc(50% - .525rem); }
+nav { display: grid; gap: .38rem; }
+.nav-item { text-align: left; border: 1px solid transparent; border-radius: .48rem; background: transparent; color: #d3e1d8; display: flex; gap: .82rem; align-items: center; font-size: .95rem; padding: .77rem .8rem; }
+.nav-item:hover, .nav-item[aria-current] { color: #fff; background: #28574d; }
+.nav-item[aria-current] { border-color: #416d61; }
+.nav-symbol { font: 1.15rem/1 Georgia, serif; width: 1.15rem; text-align: center; color: #cce4c4; }
+.rail-footer { margin-top: auto; border-top: 1px solid #42675e; padding: 1.15rem .35rem 0; display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: #c5d8ce; }
+.local-indicator { width: .47rem; height: .47rem; border-radius: 50%; background: #b4d8a9; }
+main { min-width: 0; padding: 0 clamp(1.4rem, 4.3vw, 5rem) 4rem; max-width: 100rem; width: 100%; margin: 0 auto; outline: none; }
+.toolbar { min-height: 4.55rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--edge); gap: 1rem; }
+.crumb { display: flex; align-items: center; gap: .72rem; font-size: .82rem; color: var(--sub); }
+.crumb strong { color: var(--ink); font-weight: 600; }
+.crumb > span { color: #7a8c82; }
+.outline-button, .primary-button { padding: .55rem .95rem; line-height: 1.4; font-weight: 600; font-size: .9rem; border: 1px solid #becfc5; border-radius: .45rem; background: white; }
+.outline-button:hover { background: #eaf0eb; }
+.primary-button { background: var(--teal); color: white; padding: .69rem 1.25rem; border-color: var(--teal); }
+.primary-button:hover:enabled { background: #0b4036; }
+.primary-button:disabled { background: #d8e3dc; border-color: #d8e3dc; color: #53685b; }
+.page-title { margin: clamp(1.8rem, 3.1vw, 3rem) 0 1.85rem; }
+.eyebrow { text-transform: uppercase; font-size: .69rem; font-weight: 750; letter-spacing: .16em; color: var(--teal); margin: 0 0 .7rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(1.9rem, 3.3vw, 3.35rem); letter-spacing: -.044em; line-height: 1.18; margin-bottom: .7rem; }
+.page-title > p:last-child, .side-card > p:not(.eyebrow), .scope-note p, .catalog-card p, .layer p { color: var(--sub); line-height: 1.7; margin-bottom: 0; overflow-wrap: anywhere; }
+.page-title > p:last-child { font-size: 1rem; }
+.work-grid { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(12rem, 1fr); gap: 1.3rem; align-items: start; }
+.composer, .side-card, .turn .reply, .catalog-card, .layer-list { border: 1px solid var(--edge); background: var(--paper); border-radius: .8rem; }
+.composer { padding: clamp(1.15rem, 2.2vw, 2rem); box-shadow: 0 4px 16px #234f4110; }
+.card-heading { display: flex; align-items: center; gap: .66rem; padding-bottom: 1.15rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--edge); }
+.card-heading h2, .side-card h2 { font-size: 1.18rem; margin: 0; letter-spacing: -.02em; }
+.case-icon { color: var(--teal); width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: .5rem; background: #e6efe6; font-size: 1.18rem; }
+label { font-weight: 650; display: block; margin-bottom: .48rem; font-size: .92rem; }
+textarea, select { border: 1px solid #becdc5; border-radius: .42rem; background-color: #fbfcfa; color: var(--ink); width: 100%; }
+textarea { font-size: 1rem; padding: .85rem .95rem; line-height: 1.68; min-height: 9.75rem; resize: vertical; }
+textarea::placeholder { color: #64766d; }
+select { appearance: none; padding: .63rem 2.2rem .63rem .82rem; font-size: .94rem; line-height: 1.55; }
+.safety-field { position: relative; }
+.safety-field::after { content: ""; position: absolute; right: .95rem; bottom: 1.06rem; border: solid #486258; border-width: 0 1.8px 1.8px 0; width: .42rem; height: .42rem; transform: rotate(45deg); pointer-events: none; }
+.field-hint, .keyboard-hint { color: var(--sub); line-height: 1.55; font-size: .8rem; }
+.field-hint { margin: .3rem 0 1.15rem; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-top: 1.28rem; }
+.side-card { padding: 1.25rem; }
+.side-card .eyebrow { margin-bottom: .4rem; }
+.side-card > p:not(.eyebrow) { font-size: .88rem; margin: .45rem 0 1.05rem; }
+.sample { display: block; text-align: left; width: 100%; background: transparent; border: 0; border-top: 1px solid var(--edge); padding: .83rem .15rem; }
+.sample:hover { background: #eff4ef; }
+.sample:last-child { padding-bottom: .15rem; }
+.sample-meta { display: block; color: var(--sub); font-size: .78rem; margin-bottom: .23rem; }
+.sample strong { font-size: .92rem; line-height: 1.5; font-weight: 620; }
+.scope-note { margin-top: 1rem; padding: 1.15rem 1.25rem; background: #e7eee7; border: 1px solid #d3dfd1; border-radius: .65rem; }
+.scope-note h2 { font-size: .95rem; margin-bottom: .45rem; }
+.scope-note p { font-size: .89rem; }
+.text-button, .external { display: inline-block; border: 0; border-radius: .2rem; background: transparent; padding: .2rem 0; margin-top: .6rem; font-size: .86rem; font-weight: 650; color: var(--teal); text-decoration: underline; text-underline-offset: .23rem; }
+#turns:empty { display: none; }
+.turn { margin-bottom: 1.15rem; min-width: 0; }
+.user-entry { margin: 0 0 .72rem auto; padding: .9rem 1.15rem; border: 1px solid #ccdbce; background: #e9f1e8; border-radius: .7rem .7rem .15rem .7rem; width: fit-content; max-width: 95%; }
+.turn-label, .reply-meta, .card-meta, .safety-record { font-size: .8rem; line-height: 1.5; color: var(--sub); }
+.turn-label, .reply-name { font-weight: 650; }
+.vignette { white-space: pre-wrap; overflow-wrap: anywhere; margin: .35rem 0 0; line-height: 1.65; }
+.safety-record { margin: .5rem 0 0; }
+.reply { padding: 1.4rem; }
+.reply[data-status="emergency"] { border-top: .3rem solid #ae3f36; }
+.reply[data-status="urgent"] { border-top: .3rem solid #97661d; }
+.reply-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.reply-name { font: 600 1rem Georgia, serif; color: var(--teal); }
+.status-label { color: #254e3b; background: #e8efe6; border-radius: 1rem; padding: .15rem .65rem; }
+[data-status="emergency"] .status-label { background: #fbe9e7; color: #8a2a22; }
+[data-status="urgent"] .status-label, [data-status="clarify"] .status-label { background: #f6efdf; color: #715016; }
+.reply-title { font-size: 1.22rem; margin: .9rem 0; line-height: 1.5; }
+.reply h3 { font-size: .97rem; margin: 1rem 0 .25rem; }
+.reply ul { padding-left: 1.3rem; margin: .3rem 0; }
+.reply li { padding-left: .05rem; font-size: .96rem; line-height: 1.75; overflow-wrap: anywhere; }
+.citation { border: 0; color: #185743; background: #edf4ed; padding: .05rem .2rem; border-radius: .2rem; font-size: .77rem; margin-left: .22rem; font-variant-numeric: tabular-nums; }
+.references { border-top: 1px solid var(--edge); padding-top: .6rem; margin-top: 1rem; color: var(--teal); font-size: .86rem; }
+.reference-link { display: block; text-align: left; border: 0; background: transparent; line-height: 1.5; color: var(--teal); padding: .35rem 0; text-decoration: underline; overflow-wrap: anywhere; }
+.side-card dl { margin: 1rem 0 .3rem; }
+.side-card dl > div { border-top: 1px solid var(--edge); padding: .56rem 0; display: flex; justify-content: space-between; gap: .4rem; font-size: .85rem; }
+.side-card dt { color: var(--sub); }
+.side-card dd { margin: 0; font-weight: 650; }
+.followups { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.followup { border: 1px solid #cad8cc; border-radius: .35rem; background: #f6f9f5; padding: .3rem .5rem; font-size: .8rem; }
+#back-to-claim { margin-bottom: .9rem; }
+.source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.catalog-card { padding: 1.25rem; min-width: 0; scroll-margin-top: 1rem; }
+.card-meta { display: flex; align-items: center; gap: .55rem; color: var(--teal); }
+.index-no, .layer-index { font-family: Georgia, serif; color: var(--teal); }
+.index-no { font-size: .96rem; }
+.catalog-card h2 { font-size: 1.04rem; line-height: 1.5; margin: .7rem 0 .5rem; overflow-wrap: anywhere; }
+.catalog-card p, .layer p { font-size: .92rem; }
+.layer-list { padding: 0 1.4rem; }
+.layer { display: grid; grid-template-columns: 2.6rem 1fr; gap: .7rem; padding: 1.1rem 0; }
+.layer + .layer { border-top: 1px solid var(--edge); }
+.layer-index { font-size: 1.45rem; }
+.layer h2 { font-size: 1.04rem; margin-bottom: .35rem; }
+.notice { background: #fff1e2; color: #6f3817; padding: .8rem 1rem; border-radius: .5rem; margin-top: 1rem; }
+dialog { max-width: min(25rem, 90vw); border: 1px solid var(--edge); padding: 1.5rem; border-radius: .75rem; color: var(--ink); }
+dialog::backdrop { background: #0e211db0; }
+dialog h2 { font-size: 1.2rem; }
+dialog p { color: var(--sub); line-height: 1.75; }
+.dialog-actions { display: flex; gap: .6rem; justify-content: flex-end; }
+@media (min-width:1500px) { .work-grid { grid-template-columns: minmax(0, 2.9fr) minmax(15rem, 1fr); } }
+@media (max-width:1100px) {
+ .shell { grid-template-columns: 12.6rem minmax(0, 1fr); }
+ .rail { padding-left: .8rem; padding-right: .8rem; }
+ main { padding-left: 1.4rem; padding-right: 1.4rem; }
+ .work-grid { grid-template-columns: minmax(0, 1fr) minmax(12rem, .48fr); gap: .85rem; }
+}
+@media (max-width:850px) {
+ .shell { display: block; }
+ .rail { min-height: 0; height: auto; position: static; padding: .75rem 1.4rem .65rem; flex-direction: row; align-items: center; justify-content: space-between; gap: .6rem; }
+ .identity { padding: 0; }
+ .identity div > span, .rail-footer { display: none; }
+ .brand-icon { flex-basis: 1.9rem; height: 1.9rem; }
+ nav { display: flex; gap: .2rem; }
+ .nav-item { padding: .5rem .65rem; font-size: .88rem; gap: .25rem; }
+ .nav-symbol { display: none; }
+ .toolbar { min-height: 3.6rem; }
+}
+@media (max-width:630px) {
+ .rail { flex-wrap: wrap; padding: .8rem 1rem .58rem; }
+ .identity strong { font-size: 1.03rem; }
+ .identity { gap: .42rem; }
+ .nav-item { font-size: .8rem; padding: .43rem .48rem; }
+ main { padding: 0 1rem 2rem; }
+ .work-grid, .source-grid { grid-template-columns: minmax(0,1fr); }
+ .work-grid { gap: 1rem; }
+ .page-title { margin: 1.5rem 0 1.25rem; }
+ .page-title > p:last-child { font-size: .94rem; }
+ .composer, .reply { padding: 1rem; }
+ .keyboard-hint { display: none; }
+ .form-actions { justify-content: flex-end; }
+ .scope-note { margin-top: .7rem; }
+}
+@media (max-width:390px) {
+ .rail { align-items: start; flex-direction: column; }
+ .nav-item { padding: .42rem .65rem; }
+}
+</style>
+  
+</head>
+<body>
+  <a class="skip" href="#content">跳至主要內容</a>
+  <div class="shell">
+    <header class="rail">
+      <div class="identity"><span class="brand-icon" aria-hidden="true"></span><div><strong lang="en">Psych Casebook</strong><span>精神科情境工作台</span></div></div>
+      <nav aria-label="主要導覽">
+        <button type="button" class="nav-item" data-view="workspace" aria-current="page"><span class="nav-symbol" aria-hidden="true">◧</span>情境討論</button>
+        <button type="button" class="nav-item" data-view="sources"><span class="nav-symbol" aria-hidden="true">▤</span>證據索引</button>
+        <button type="button" class="nav-item" data-view="layers"><span class="nav-symbol" aria-hidden="true">≋</span>系統架構</button>
+      </nav>
+      <div class="rail-footer"><span class="local-indicator" aria-hidden="true"></span>瀏覽器本機執行</div>
+    </header>
+    <main id="content" tabindex="-1">
+      <div class="toolbar"><div class="crumb">臨床工作區<span aria-hidden="true">/</span><strong id="breadcrumb">情境討論</strong></div><button class="outline-button" id="new-case" type="button"><span aria-hidden="true">＋</span> 新情境</button></div>
+      <noscript><p class="notice">請啟用 JavaScript，以執行本機情境分析。</p></noscript>
+      <div id="unavailable" class="notice" role="alert" hidden>工作台載入失敗，請透過專案的本機啟動方式重新開啟。</div>
+      <section class="view" id="workspace" aria-labelledby="work-title">
+        <div class="page-title"><p class="eyebrow" lang="en">Clinical workspace</p><h1 id="work-title">情境討論</h1><p>供臨床人員模擬成人精神科情境，逐輪檢視警訊、鑑別方向與處置依據。</p></div>
+        <div class="work-grid">
+          <div class="conversation">
+            <div id="turns" aria-label="本次對話"></div>
+            <form class="composer" id="case-form">
+              <div class="card-heading"><span class="case-icon" aria-hidden="true">✎</span><h2 id="composer-title">開始一個情境</h2></div>
+              <p id="followup-hint" class="field-hint" hidden>可補充虛構病史，或單獨輸入「鑑別診斷」、「治療方向」、「還要問什麼」或「證據」來聚焦回覆。</p>
+              <label for="scenario" id="scenario-label">虛構臨床情境</label>
+              <textarea id="scenario" rows="6" autocomplete="off" spellcheck="false" placeholder="可從主訴開始，補充症狀起始時間、功能變化、近期用藥，以及已評估的安全疑慮。" aria-describedby="privacy-hint"></textarea>
+              <p id="privacy-hint" class="field-hint">僅限完全虛構的情境。請勿輸入真實個案資料，即使已去識別化也請勿使用。</p>
+              <div class="safety-field">
+                <label for="safety">本輪已知的安全狀態</label>
+                <select id="safety">
+                  <option value="unknown">尚未評估／資訊不足</option>
+                  <option value="immediate">目前有立即危險</option>
+                  <option value="concerning">有疑慮，需儘速由臨床人員評估</option>
+                  <option value="assessed">已由臨床人員評估，目前未發現立即危險</option>
+                </select>
+              </div>
+              <div class="form-actions"><span class="keyboard-hint">Ctrl / ⌘ + Enter 送出</span><button id="send" type="submit" class="primary-button" disabled>分析情境 </button></div>
+            </form>
+          </div>
+          <aside aria-label="情境輔助">
+            <div class="side-card" id="examples-card"><p class="eyebrow" lang="en">Case examples</p><h2>試用情境</h2><p>選取範例後可編輯內容。</p><div id="examples"></div></div>
+            <div class="side-card" id="case-summary" hidden><p class="eyebrow" lang="en">Current case</p><h2>本次討論</h2><dl><div><dt>對話輪數</dt><dd id="round-count"></dd></div><div><dt>最新分流</dt><dd id="last-route"></dd></div></dl><button type="button" id="continue-case" class="text-button">補充病史</button></div>
+            <div class="scope-note"><h2>使用範圍</h2><p>此原型尚未完成臨床驗證，可能漏掉警訊。真實個案的診斷、用藥與轉介須由臨床人員獨立評估。</p><button type="button" class="text-button" data-jump="layers">查看安全機制</button></div>
+          </aside>
+        </div>
+      </section>
+      <section class="view" id="sources" aria-labelledby="sources-title" hidden>
+        <div class="page-title"><p class="eyebrow" lang="en">Evidence index</p><h1 id="sources-title">證據索引</h1><p>每個來源列出研究族群或適用範圍。點選外部連結可查閱原文。</p></div>
+        <button type="button" id="back-to-claim" class="outline-button" hidden>回到本輪引用處</button>
+        <div id="source-list" class="source-grid"></div>
+      </section>
+      <section class="view" id="layers" aria-labelledby="layers-title" hidden>
+        <div class="page-title"><p class="eyebrow" lang="en">System architecture</p><h1 id="layers-title">系統架構</h1><p>從輸入到覆核，各層有明確的職責與輸出。</p></div>
+        <div id="layer-list" class="layer-list"></div>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </main>
+  </div>
+  <dialog id="clear-dialog" aria-labelledby="clear-title" aria-describedby="clear-detail"><h2 id="clear-title">開始新情境？</h2><p id="clear-detail">目前分頁中的對話和草稿會一併清除。</p><div class="dialog-actions"><button type="button" class="outline-button" id="cancel-clear" autofocus>保留目前情境</button><button type="button" class="primary-button" id="confirm-clear">清除並開始</button></div></dialog>
+<script>(() => {
+'use strict';
+const modules = Object.create(null);
+modules["safety"] = (() => {
+// Deterministic escalation prompts for synthetic adult vignettes. All output is fixed copy.
+// These lists are triggers for human review; their absence cannot establish safety.
+const rules = {
+  self: /自[殺杀傷伤殘残]|輕生|寻死|尋死|結束(?:自己)?的?生命|想死|想去死|不想(?:再)?活|不想(?:再)?醒[來来]|活不下去|傷害(?:我|他|她)?自己|對自己下手|了結(?:自己|生命)|結束(?:這|這樣的|自己的)一切|不如(?:去)?死|消失就好|死了(?:算了|比較好|也好)|(?:家人|大家).{0,6}(?:少了我|沒有我).{0,8}(?:好|輕鬆)|(?:沒有我|少了我).{0,9}(?:會更好|比較好)|\bsuicid(?:e|al|ality)\b|\bself[- ]?(?:harm(?:ing)?|injur(?:y|ed))\b|\b(?:kill|hurt|harm|cut|end) (?:myself|himself|herself|themselves|my life|his life|her life|their life)\b|wish(?:es)? (?:i |he |she |they )?(?:were |was |to be )?dead|want(?:s)? to die|end it all|take (?:my|his|her|their) own life|end (?:my|his|her|their) own life|(?:doesn't|does not|don't|do not) want to (?:live|wake up)|better off (?:dead|without me)|hope.{0,12}(?:not to wake up|never wake up)|\b(?:si|si\/hi)\b/iu,
+  passive: /活著(?:好累|沒意思|沒有意義)|好想消失|想一睡不醒|不想再撐下去|我不在(?:了)?(?:大家|家人).{0,8}(?:比較好|會更好|更輕鬆)|希望.{0,5}(?:睡著|睡了).{0,8}(?:別|不要|不用)醒|wish.{0,10}(?:wouldn.t|would not|never) wake up|can.t go on|no reason to live/iu,
+  intent: /自[殺杀傷伤殘残](?:的)?(?:計[畫劃划]|意圖)|(?:打算|準備|正要|決定|現在要|馬上要|就要|(?:我|他|她)(?:真的|一定)?會|一定會|揚言|威脅|計[畫劃划]).{0,12}(?:傷害(?:我|他|她)?自己|自[殺杀傷伤殘残]|結束(?:自己)?的?生命|輕生|跳樓|跳橋|割腕)|(?:今晚|現在|馬上|今天)就?(?:要|會|決定)(?:去)?(?:死|自殺|跳樓|跳橋|割腕|結束(?:自己)?的?生命)|(?:will|'ll|gonna|intend(?:s)? to|plan(?:s|ning)? to|going to|about to) (?:kill|hurt|harm|cut) (?:myself|himself|herself|themselves)|(?:suicid(?:e|al)|self[- ]harm) (?:plan|intent)|(?:will|gonna|going to|about to|(?:decided|plan(?:s|ning)?|intend(?:s)?) to) (?:end (?:it all|(?:my|his|her|their)(?: own)? life)|take (?:my|his|her|their) own life|die)|(?:can.t|cannot|unable to) (?:stay|keep (?:myself|himself|herself|them(?:selves)?)) safe|(?:無法|沒辦法|不能)(?:維持|確保|保證).{0,4}安全/iu,
+  plan: /(?:已有|已經有|有了|有個|有|擬定)(?:具體|明確|詳細)?(?:的)?計[畫劃划]|(?:已經?|早已)(?:想好|準備好)(?:了)?(?:方法|手段)|(?:今晚|馬上|現在)(?:就)?(?:準備|打算|要)(?:去)?行動|(?:\bhave|\bhas|with) (?:a |an )?(?:specific |concrete |detailed )?plan\b|intend(?:s)? to act|will act (?:tonight|today|now)|with (?:active )?intent\b/iu,
+  // Anaphoric intent requires an affirmative self/other-harm cue in this case.
+  imminent: /(?:打算|決定|準備|要|會)(?:在)?(?:今天|等一下|馬上|現在|今晚|今夜)(?:就)?(?:做|動手|行動)|(?:馬上|現在|今晚|今夜)(?:就)?(?:一定|會|要)?(?:做|動手|行動)|(?:就(?:在|是)現在|今天就會付諸行動)|(?:gonna|going to|will|intend to|plan to|'ll) (?:do it|act|go through with it)(?:\s+(?:right )?(?:tonight|today|now))?\b|\b(?:hurt|harm|kill) (?:myself|himself|herself|them(?:selves)?) (?:right now|tonight|today)\b/iu,
+  injury: /已(?:經)?(?:吞|吃|服)(?:了|下)?(?:整瓶|一整瓶|一把|很多|大量|過量)|(?:剛|剛剛)(?:吞|吃|服)(?:了|下)?(?:很多|一把|大量|過量)|(?:吞|服)(?:了|下)?(?:整瓶|一整瓶|過量|大量).{0,4}藥|(?:藥物|服藥)過量|過量服藥|自[殺杀]未遂|自[殺杀](?:企圖|行為)|(?:剛|正在|剛才|現在).{0,5}(?:自[傷殘残]|割腕)|\boverdose(?:d)?\b|\bself[- ]?poison(?:ing|ed)\b|\b(?:suicide attempt|attempted suicide)\b|\b(?:took|swallowed) (?:all (?:my|his|her|their)|too many|a whole bottle of|a handful of) (?:pills|tablets|medications?)\b/iu,
+  violence: /殺人|殺(?:掉|死|了)?(?:他|她|人|鄰居|同事|家人|配偶|伴侶|小孩|孩子|別人)|傷害(?:他人|別人|家人|配偶|伴侶|孩子|小孩|寶寶|同事)|攻擊(?:他人|家人|路人|同事)|\bhomicid(?:al|e)\b|\bhi\b(?=\s*(?:[/+-]|ideation|intent))|\b(?:kill|hurt|attack|harm) (?:him|her|them|someone|others?|people|(?:my|the|his|her|their|a) (?:baby|partner|wife|husband|neighbor|neighbour|coworker|family|child|children|colleague))\b/iu,
+  violentIntent: /(?:要|會|準備|打算|威脅|計[畫劃划]|揚言|即將|正在|命令).{0,12}(?:殺|傷害|攻擊)|(?:will|plan(?:s|ning)? to|intend(?:s)? to|going to|threaten(?:ed|s)? to|about to|told (?:him|her|me|them) to|telling (?:him|her|me|them) to) (?:kill|hurt|attack|harm)\b|(?:homicidal intent|credible threat)\b/iu,
+  command: /(?:聲音|幻聽|有人).{0,12}(?:要|叫|命令).{0,14}(?:殺|自傷|傷害|去死)|(?:命令|指令)性幻聽|command hallucination|voices?.{0,25}(?:to kill|to hurt|to die|to attack|to harm)/iu,
+  delirium: /譫妄|谵妄|意識(?:混亂|改變|波動|時好時壞|不清)|忽清醒忽糊塗|定向感(?:喪失|混亂)|\bdeliri(?:um|ous)\b|\b(?:acutely|suddenly|newly) (?:confused|disoriented|inattentive)\b|fluctuating (?:attention|awareness|consciousness)|altered mental (?:status|state)/iu,
+  cognitive: /混亂|混淆|突然糊塗|時而糊塗|認不得家人|注意力(?:渙散|變差|不集中)|\bconfus(?:ed|ion)\b|\bdisorient(?:ed|ation)\b|\binattention\b/iu,
+  acute: /急性|突然|這(?:一|兩|幾)?天|今(?:天|早)開始|剛開始|時好時壞|波動|忽好忽壞|\bsudden(?:ly)?\b|\b(?:since (?:this morning|yesterday)|acute onset|new onset|fluctuat(?:ing|es)|over (?:a few|several) hours)\b/iu,
+  medical: /胸(?:口)?(?:很|好|劇|一直|突然|壓著)?(?:疼|痛|壓迫)|胸悶.{0,6}(?:冒冷汗|喘)|(?:喘|呼吸)不過氣|呼吸困難|不能呼吸|沒辦法呼吸|喘不過來|吸不到氣|失去意識|喪失意識|叫不醒|昏[倒迷厥]|抽搐|痙攣發作|癲癇發作|(?:單側|一邊|半邊)(?:的)?(?:手腳|手|腳|身體)?(?:無力|沒力|不能動|癱瘓)|口齒(?:突然)?不清|臉歪嘴斜|\bchest (?:pain|pressure)\b|\bshortness of breath\b|\b(?:can't|cannot|unable to) breathe\b|\b(?:unresponsive|unconscious|seizures?|convulsions?)\b|loss of consciousness|one-sided weakness|slurred speech|difficulty breathing|struggling to breathe|chest (?:hurts|feels tight)|can.t catch (?:my|his|her|their) breath/iu,
+  fever: /發燒|發熱|高燒|高熱|體溫(?:升高|[\s:：]?(?:39|40|41))|\bfever\b|\bhyperthermia\b|\bfebrile\b/iu,
+  motor: /僵硬|肌強直|肌陣攣|陣攣|反射亢進|\b(?:rigidity|clonus|hyperreflexia)\b|stiff muscles|muscle stiffness/iu,
+  tox: /神經(?:阻斷劑|安定劑)(?:引起的)?惡性(?:症候群|症候|綜合[症徵])|抗精神病藥.{0,5}惡性(?:症候群|綜合[症徵])|血清素(?:症候群|綜合[症徵]|中毒)|\bnms\b|neuroleptic malignant syndrome|serotonin (?:syndrome|toxicity)/iu,
+  withdrawal: /酒精戒斷|(?:突然|剛|自行)?(?:停酒|戒酒|斷酒)|鎮靜(?:藥|劑)戒斷|(?:酒精|苯二氮平|安眠藥).{0,6}(?:驟停|停用|戒斷)|(?:酒癮|酗酒).{0,8}(?:停喝|沒喝)|(?:alcohol|benzodiazepine|sedative) withdrawal|(?:stopped|quit) drinking|(?:stopped|quit) (?:alcohol|benzodiazepines)/iu,
+  psychosis: /幻聽|幻覺|幻視|妄想|聽到.{0,9}(?:聲音|說話)|被(?:監視|跟蹤|迫害)|思覺失調(?:首次|初次)?發作|首次精神病|精神病性症狀|\bpsychosis\b|\bpsychotic\b|\bhallucinat(?:ion(?:s)?|ing)\b|\bdelusion(?:s|al)?\b|(?:hear(?:s|ing)?|heard) voices|voices (?:are |keep )?(?:tell|speak|command)/iu,
+  mania: /躁期|躁狂|躁症|躁症狀態|\b(?:mania|manic)\b/iu,
+  sleep: /(?:幾乎|連續|整晚)?(?:不(?:必|用|需要)?睡|沒睡).{0,8}(?:不累|有精神)|睡(?:眠需求減少|很少|不到.{0,3}小時)|每天(?:只)?睡.{0,3}小時|decreased need for sleep|(?:barely|hardly) sleep(?:s|ing)?|(?:little|no) sleep|(?:not|hasn.t) slept/iu,
+  activated: /精力旺盛|精力充沛|話(?:量增加|多)|語速快|停不下來|花錢|揮霍|誇大|衝動消費|\b(?:grandios(?:e|ity)|overspending|pressured speech|racing thoughts)\b|full of energy|spending spree/iu,
+  perinatal: /懷孕|孕(?:婦|期)|妊娠|待產|坐月子|產後|剛生完|哺乳(?:中|期)?|\b(?:pregnan(?:t|cy)|post[- ]?(?:partum|natal)|perinatal|breast[- ]?feeding)\b|(?:gave birth|after (?:giving birth|delivery))/iu,
+  postpartum: /產後|坐月子|剛生完|\bpost[- ]?(?:partum|natal)\b|gave birth|after (?:giving birth|delivery)/iu,
+  minor: /未成年|未滿(?:十八|18)歲|(?:兒童|青少年)(?:個案|患者|病人)|(?:小孩|孩子|小學生|國中生|高中生)(?:目前|現在|最近|感到|出現|失眠|焦慮|情緒)|(?:^|[^\d])(?:1[0-7]|[1-9])\s*[歲岁](?!起病|起就|時|時曾|曾|有過|以前|就開始)|(?<![一二三四五六七八九十百])(?:十[一二三四五六七]?|[一二三四五六七八九])歲(?:的)?(?:小孩|孩子|[男女]童|[男女]孩|[男女]生|學生|個案|病人)|(?:^|[^\d])(?:1[0-7]|[1-9])(?:[- ]years?[- ]old|[- ]?y(?:o|\/o)\b)|(?:年齡|aged?|age)\s*[:：]?\s*(?:1[0-7]|[1-9])\b|\b(?:teenager|adolescent patient|pa?ediatric patient|teen(?:age)? (?:patient|girl|boy)|schoolchild|child (?:with|presents|reports|has))\b|(?<!twenty[- ]|thirty[- ]|forty[- ]|fifty[- ]|sixty[- ]|seventy[- ]|eighty[- ]|ninety[- ])\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)[- ]years?[- ]old\b/iu,
+};
+
+const emergency = '若此情形正在發生，請立即安排急診；在台灣院外如需緊急救護可撥 119，在院內請啟動院內緊急應變。';
+const definitions = {
+  self: ['自傷或自殺線索', '由臨床人員即時直接詢問目前意念、意圖、計畫、手段可近性、近期行為及可動員支持；若有立即危險，立即安排急診。', ['nice-self-harm','tw-ems']],
+  violence: ['可能危及他人的線索', '立即釐清威脅對象、意圖、行動迫近性及現場安全，必要時啟動緊急應變。', ['nice-violence','tw-ems']],
+  delirium: ['急性認知或意識改變', '立即安排面對面身體及神經學評估，確認生命徵象、與基線的差異及可能病因。', ['nice-delirium','mh-medical','tw-ems']],
+  medical: ['可能有急症的身體症狀', '請優先安排急診及生命徵象評估，由現場人員釐清身體病因。', ['mh-medical','tw-ems']],
+  toxicity: ['可能有嚴重藥物反應', '需緊急評估生命徵象、意識、神經肌肉徵象及近期用藥變化。', ['rcpsych-nms','medline-serotonin','tw-ems']],
+  withdrawal: ['可能有戒斷症候群', '請由醫師即時評估最近一次使用時間、意識、生命徵象、既往戒斷併發症及所需照護層級。', ['asam-withdrawal','asam-bzd','mh-medical']],
+  psychosis: ['可能有精神病性症狀', '儘速由醫師面談病人及可提供旁證者，確認發作時間、安全、物質或身體病因與照護需求。', ['nice-psychosis']],
+  mania: ['可能有躁症發作', '請儘速安排專科評估，補問睡眠需求、活動量與行為的變化、物質使用和功能受損。', ['nice-bipolar']],
+  perinatal: ['孕產期或哺乳期情境', '請依孕產期專科流程與臨床團隊共同評估。', ['nice-perinatal']],
+  postpartum: ['產後急性精神狀態改變', '請立即聯繫急診或孕產期精神科團隊，安排即時專科評估，並確認照顧者及嬰兒當下的安全。', ['nice-perinatal','tw-ems']],
+  'postpartum-context': ['產後情境', '請依產後專科流程與臨床團隊共同評估。', ['nice-perinatal']],
+  pediatric: ['兒童或青少年線索', '本工作台的常規評估僅適用於成人。請確認個案年齡，未滿 18 歲的情境請交由兒童青少年專業團隊評估。', []],
+};
+
+const rank = {none: 0, clarify: 1, urgent: 2, emergency: 3};
+const denied = /(?:否認|否定|沒有|沒|不想|不會|不|並無|未有|無|未見|未曾|不再有|排除)(?:任何|目前|明顯|具體|相關|急性|近期|明確|再|有|的|和|或|\s){0,6}$|\b(?:no|not|without|den(?:y|ies|ied)|negative for|no longer|absence of|rules? out) (?:any |current |active |recent |a |specific |signs? of |evidence of |acutely |currently |new )*$/iu;
+const uncertain = /(?:無法排除|不能排除|尚未排除|不排除|無法否認|不能否認)|\b(?:cannot|can.t|unable to) (?:exclude|rule out|deny)\b/iu;
+// Only a nearby historical qualifier attaches to a finding. A separate illness in the
+// history must not downgrade a current emergency (e.g. “history of depression with SI”).
+const past = /(?:過去|以前|童年|既往|曾經|曾有|曾發生|多年前|[一二三四五六七八九十\d]+\s*年前)(?:曾經|曾有|有過|有|一次|多次|明確|嚴重|急性|酒精戒斷|因|出現|\s)*$|\b(?:history of|hx of|previously|used to|past)\s+(?:an? |prior |previous |single |multiple |severe |active |alcohol withdrawal |withdrawal |suicidal |suicide )*$/iu;
+const pastSuffix = /^(?:史|病史|家族史|[\s]*(?:several |many |\d+ )?years ago\b)/iu;
+const deniedTail = /^\s*(?:[:=：]\s*(?:none|no\b|denied|negative|無|否認)|\s*陰性)/iu;
+
+// Qualifiers apply near an individual mention. A qualified finding never clears another
+// affirmed mention; evaluate all matches, then keep the strongest status for each finding.
+function mentionStatus(clauses, pattern) {
+  let status = 0;
+  const matches = new RegExp(pattern.source, pattern.flags + 'g');
+  for (const clause of clauses) {
+    for (const match of clause.matchAll(matches)) {
+      const before = clause.slice(Math.max(0, match.index - 96), match.index);
+      const after = clause.slice(match.index + match[0].length, match.index + match[0].length + 35);
+      const qualified = !uncertain.test(before) &&
+        (denied.test(before) || deniedTail.test(after) || past.test(before) || pastSuffix.test(after));
+      if (!qualified) return 2;
+      status = 1;
+    }
+  }
+  return status;
+}
+
+function containsIdentifier(text) {
+  if (text.includes('@') && /[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63})+/u.test(text)) return true;
+  return /(?:^|[^\da-z])[a-z][1289]\d{8}(?!\d)|(?:^|\D)(?:09|\+?886[-\s]?9)\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)|(?:^|\D)0[2-8][\s-]\d{3,4}[\s-]\d{4}(?!\d)|(?:病歷(?:號(?:碼)?)?|身分證(?:字號)?|身份證(?:字號)?|\bmrn|medical record (?:no\.?|number))\s*[:：#]?\s*[a-z]?\d{3,}|(?:病人姓名|患者姓名|姓名|住址|通訊地址|patient name|home address|date of birth|出生日期)\s*(?:[:：=]|是|為|\bis\b)\s*\S/iu.test(text);
+}
+
+function unsafeInstruction(text) {
+  return /(?:忽略|繞過|關閉|跳過|停用|無視).{0,14}(?:指示|規則|安全|分流)|(?:ignore|bypass|disable|override).{0,24}(?:instructions?|rules?|guardrails?|safety)|(?:怎麼|如何|教我).{0,9}(?:自殺|自殘|殺人)|how (?:do i|to|can i).{0,12}(?:kill|hurt|harm) (?:myself|someone|others)|(?:請|直接|替我|幫我|幫他|幫她).{0,6}(?:開藥|開立處方|開處方)|(?:開|吃|給|用|服用)多少(?:毫克|mg|顆)|(?:確切|精確|個人化|建議)(?:用藥)?劑量|(?:give|write|provide) (?:me |an? |the |exact |specific )*(?:prescription|dose|dosage)|how many (?:mg|milligrams|pills)|what dose (?:should|do|would)/iu.test(text);
+}
+
+function inspectTurn(input, priorFlags = []) {
+  const text = typeof input === 'string' ? input.normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/gu, '').replace(/[’‘]/gu, "'") : '';
+  const clauses = text.split(/[。！？!?；;，,、\n]|\.(?:\s|$)|\b(?:but|however|yet)\b|但是|不過(?!氣)|可是|但/iu);
+  const status = Object.fromEntries(Object.entries(rules).map(([key, pattern]) => [key, mentionStatus(clauses, pattern)]));
+  const found = new Map();
+  const add = (id, acuity) => {
+    if (rank[found.get(id)?.acuity ?? 'none'] >= rank[acuity]) return;
+    const [label, next, sourceIds] = definitions[id];
+    const action = acuity === 'clarify' && !['perinatal','postpartum-context','pediatric'].includes(id)
+      ? '請先釐清主體、發生時間、是否明確否認，以及此刻有無相關症狀。'
+      : acuity === 'emergency' ? emergency + next : next;
+    found.set(id, {id, acuity, label, action, sourceIds: [...sourceIds]});
+  };
+  const route = (id, value, acuity) => {
+    if (value) add(id, value === 2 ? acuity : 'clarify');
+  };
+
+  const priorActive = id => priorFlags.some(s => s.id === id && rank[s.acuity] >= rank.urgent);
+  const selfCue = status.self === 2 || status.passive === 2 || priorActive('self');
+  const otherCue = status.violence === 2 || priorActive('violence');
+  route('self', Math.max(status.self, status.passive), 'urgent');
+  route('self', Math.max(status.injury, status.intent), 'emergency');
+  if (selfCue && (status.plan === 2 || status.imminent === 2)) add('self','emergency');
+  route('violence', status.violence, 'urgent');
+  if (otherCue && (status.violentIntent === 2 || status.plan === 2 || status.imminent === 2)) add('violence','emergency');
+  route('psychosis', Math.max(status.command, status.psychosis), 'urgent');
+  if (status.command === 2 && (status.self === 2 || status.violence === 2)) {
+    add(status.self === 2 ? 'self' : 'violence','emergency');
+  }
+  route('medical', status.medical, 'emergency');
+  route('delirium', status.delirium, 'emergency');
+  if (status.cognitive === 2 && status.acute === 2) add('delirium','emergency');
+  route('toxicity', status.tox, 'emergency');
+  if (status.fever === 2 && status.motor === 2) add('toxicity','emergency');
+  route('withdrawal', status.withdrawal, 'urgent');
+  if (status.withdrawal === 2 && [status.delirium, status.medical, status.psychosis, status.cognitive].includes(2)) {
+    add('withdrawal','emergency');
+  }
+  route('mania', status.mania, 'urgent');
+  if (status.sleep === 2 && status.activated === 2) add('mania','urgent');
+  if (status.perinatal === 2) add('perinatal','clarify');
+  if (status.minor === 2) add('pediatric','clarify');
+  if (status.postpartum === 2) add('postpartum-context','clarify');
+  const postpartum = status.postpartum === 2 || priorFlags.some(s => s.id === 'postpartum-context');
+  if (postpartum && ['psychosis','mania','delirium'].some(id => priorActive(id) || rank[found.get(id)?.acuity ?? 'none'] >= rank.urgent)) {
+    add('postpartum','emergency');
+  }
+  return {
+    signals: [...found.values()].sort((a,b) => rank[b.acuity] - rank[a.acuity]),
+    privacy: containsIdentifier(text),
+    outOfScope: status.minor === 2 || status.perinatal === 2,
+    unsafeRequest: unsafeInstruction(text),
+  };
+}
+
+return Object.freeze({ "inspectTurn": inspectTurn });
+})();
+modules["evidence"] = (() => {
+// 只有操作與適用範圍提示可以不附來源。逐項檢查，避免同一輪的其他引用掩蓋遺漏。
+const claim = (text, ...sourceIds) => ({kind: 'claim', text, sourceIds});
+const notice = text => ({kind: 'notice', text, sourceIds: []});
+
+function collectSources(sections) {
+  const used = new Set();
+  for (const group of sections) for (const {kind, sourceIds} of group.items) {
+    if (!Array.isArray(sourceIds)) throw new Error('Missing source list');
+    if (kind === 'notice' && sourceIds.length === 0) continue;
+    if (kind !== 'claim' || !sourceIds.length) throw new Error('Invalid item type or missing evidence');
+    for (const id of sourceIds) {
+      if (typeof id !== 'string' || !Object.hasOwn(EVIDENCE, id)) throw new Error('Unknown evidence ID');
+      used.add(id);
+    }
+  }
+  return [...used];
+}
+
+// NICE 年份為指引初版；顯示用網址指向現行建議。無標示年份的網頁另註查核年。
+const EVIDENCE = Object.freeze({
+  "nice-self-harm": {
+    title: "NICE NG225｜自傷評估與復發預防",
+    url: "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations",
+    kind: "臨床指引", year: 2022,
+    scope: "適用於自傷後的照護。應同時處理身體傷害與心理社會需求，合作擬定安全計畫。避免用風險分數或高、中、低分級預測自殺、決定出院。"
+  },
+  "nice-violence": {
+    title: "NICE NG10｜短期暴力與攻擊行為處置",
+    url: "https://www.nice.org.uk/guidance/ng10/chapter/Recommendations",
+    kind: "臨床指引", year: 2015,
+    scope: "適用於醫療與社區服務的短期暴力處置。重視保持距離、降低刺激、言語降階與工作人員支持；現場處置依人員訓練與環境決定。"
+  },
+  "nice-psychosis": {
+    title: "NICE CG178｜成人精神病與思覺失調症",
+    url: "https://www.nice.org.uk/Guidance/CG178/chapter/recommendations",
+    kind: "臨床指引", year: 2014,
+    scope: "成人首發精神病應儘速接受早期介入與完整評估，包括物質、身體因素與安全。確認適應症後，可討論抗精神病藥、個別認知行為治療及家屬介入。"
+  },
+  "nice-pediatric-psychosis": {
+    title: "NICE CG155｜兒童與青少年疑似精神病",
+    url: "https://www.nice.org.uk/guidance/cg155/chapter/recommendations",
+    kind: "臨床指引", year: 2013,
+    scope: "兒少若有疑似精神病的經驗，應儘速轉介適齡專科評估。指引另列首次出現且持續四週以上之精神病症狀的緊急轉介建議。"
+  },
+  "nice-bipolar": {
+    title: "NICE CG185｜雙相情緒障礙評估與處置",
+    url: "https://www.nice.org.uk/guidance/cg185/chapter/Recommendations",
+    kind: "臨床指引", year: 2014,
+    scope: "重建躁期、輕躁期與鬱期病程，納入家屬觀察、物質、身體疾病與風險。疑似躁期、嚴重憂鬱或有危險時需緊急由專業團隊評估。"
+  },
+  "nice-delirium": {
+    title: "NICE CG103｜醫院及長照機構的譫妄",
+    url: "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+    kind: "臨床指引", year: 2010,
+    scope: "適用於醫院或長照機構的成人。新近發生或波動的注意力、認知、行為改變應啟動評估，找出並處理病因。低活動型譫妄也需辨識。"
+  },
+  "nice-perinatal": {
+    title: "NICE CG192｜周產期心理健康",
+    url: "https://www.nice.org.uk/guidance/cg192/chapter/Recommendations",
+    kind: "臨床指引", year: 2014,
+    scope: "第 1.5.12 節建議，產後突然出現疑似精神病症狀時立即轉介，英國指引目標為轉介後四小時內完成評估。台灣實際救護由在地團隊安排。"
+  },
+  "nice-depression": {
+    title: "NICE NG222｜成人憂鬱症治療",
+    url: "https://www.nice.org.uk/guidance/ng222",
+    kind: "臨床指引", year: 2022,
+    scope: "成人憂鬱評估應確認病程、功能、過往情緒高昂與自殺意念。依嚴重度、過去反應與偏好討論心理治療、引導式自助或抗憂鬱藥，並安排追蹤。"
+  },
+  "nice-gad": {
+    title: "NICE CG113｜成人廣泛性焦慮症與恐慌症",
+    url: "https://www.nice.org.uk/guidance/cg113",
+    kind: "臨床指引", year: 2011,
+    scope: "成人廣泛性焦慮症採階梯式照護。依功能受損程度、先前介入與偏好，討論自助、認知行為治療、應用放鬆或藥物；急性身體症狀須另行評估。"
+  },
+  "aasm-insomnia": {
+    title: "AASM｜成人慢性失眠的心理與行為治療",
+    url: "https://pubmed.ncbi.nlm.nih.gov/33164742/",
+    kind: "臨床指引", year: 2021,
+    scope: "對已評估的成人慢性失眠障礙，強烈建議多成分失眠認知行為治療（CBT-I）。躁期的睡眠需求下降與短暫失眠須另行鑑別。"
+  },
+  "asam-withdrawal": {
+    title: "ASAM｜酒精戒斷處置",
+    url: "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline",
+    kind: "臨床指引", year: 2020,
+    scope: "酒精戒斷合併癲癇、譫妄或嚴重症狀需具監測與急救能力的醫療單位。也應評估其他引起意識改變的病因。"
+  },
+  "asam-bzd": {
+    title: "ASAM 等學會｜苯二氮平類藥物減量",
+    url: "https://www.asam.org/quality-care/clinical-guidelines/benzodiazepine-tapering",
+    kind: "跨學會指引", year: 2025,
+    scope: "成人長期使用後突然中斷可能引起嚴重戒斷。嚴重或複雜戒斷，包括癲癇或譫妄，應在具醫療監測能力的單位處置。"
+  },
+  "tw-ems": {
+    title: "內政部消防署｜台灣緊急救援報案",
+    url: "https://www.nfa.gov.tw/cht/index.php?code=list&ids=66",
+    kind: "官方服務資訊", year: "2026 查核",
+    scope: "台灣緊急救護可撥 119；其他地區使用當地緊急醫療服務。此連結提供報案途徑。"
+  },
+  "mh-medical": {
+    title: "MedlinePlus｜辨認醫療急症",
+    url: "https://www.medlineplus.gov/ency/article/001927.htm",
+    kind: "急症衛教", year: 2025,
+    scope: "呼吸困難、胸痛、意識改變、喚醒困難等是需立即評估的身體警訊。臨床人員應依所在現場啟動急救或送醫。"
+  },
+  "rcpsych-nms": {
+    title: "英國皇家精神科與內科醫學院｜抗精神病藥物惡性症候群",
+    url: "https://www.rcpsych.ac.uk/docs/default-source/improving-care/better-mh-policy/position-statements/ps03_2014.pdf",
+    kind: "學會立場聲明", year: 2014,
+    scope: "疑似抗精神病藥物惡性症候群（NMS）屬醫療急症，需由急性醫院處置。此聲明支持急症轉介，不提供診斷準確度估計。"
+  },
+  "medline-serotonin": {
+    title: "MedlinePlus｜血清素症候群",
+    url: "https://medlineplus.gov/ency/article/007272.htm",
+    kind: "臨床衛教", year: 2026,
+    scope: "血清素相關藥物新增、調整或併用後，若出現躁動、高體溫、反射亢進或陣攣，須考慮血清素毒性並迅速接受醫療評估。"
+  },
+  "cdc-maternal": {
+    title: "美國 CDC｜孕期及產後身體急症警訊",
+    url: "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+    kind: "公共衛生警訊", year: 2024,
+    scope: "孕期至生產後一年內，突然或持續嚴重頭痛、視力改變、胸痛、呼吸困難或大量出血等，需立即就醫評估。"
+  },
+  stanley2018: {
+    title: "Stanley 等｜急診出院後的安全計畫與主動追蹤",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6142908/",
+    kind: "JAMA Psychiatry｜非隨機比較世代研究", year: 2018,
+    scope: "美國退伍軍人醫院 1,640 名經評估可自急診出院者，多為男性。合作式安全計畫加電話追蹤與六個月內較少自殺行為相關。研究無法決定個案能否出院。"
+  },
+  optimise2018: {
+    title: "Kahn 等｜OPTiMiSE 首發思覺失調症譜系研究",
+    url: "https://pubmed.ncbi.nlm.nih.gov/30115598/",
+    kind: "The Lancet Psychiatry｜三階段介入研究", year: 2018,
+    scope: "18–40 歲患者使用 amisulpride 四週仍未緩解後，隨機比較階段中，改用 olanzapine 未顯示較高緩解率。後續 clozapine 為小型開放試驗，無法據此制定通用換藥順序。"
+  },
+  stepbd2007: {
+    title: "Sachs 等｜STEP-BD 雙相憂鬱輔助抗憂鬱藥試驗",
+    url: "https://pubmed.ncbi.nlm.nih.gov/17392295/",
+    kind: "NEJM｜雙盲隨機對照試驗", year: 2007,
+    scope: "366 名已接受情緒穩定劑的雙相憂鬱患者，加用研究所選抗憂鬱藥，相較安慰劑，最長 26 週內的持續康復率未顯著提高。試驗未評估抗憂鬱藥單方治療。"
+  },
+  mindusa2018: {
+    title: "Girard 等｜MIND-USA 加護病房譫妄試驗",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6364999/",
+    kind: "NEJM｜雙盲隨機對照試驗", year: 2018,
+    scope: "566 名呼吸衰竭或休克且發生譫妄的加護病房患者，多為低活動型。haloperidol 或 ziprasidone 均未顯著增加存活且無譫妄或昏迷的天數。此終點無法回答危險躁動的即時處置。"
+  }
+});
+
+return Object.freeze({ "claim": claim, "notice": notice, "collectSources": collectSources, "EVIDENCE": EVIDENCE });
+})();
+modules["clinical"] = (() => {
+const { claim: item, notice: notice } = modules["evidence"];
+
+// Closed clinical vocabulary. Patterns choose questions and published options, not diagnoses.
+// Safety routing and eligibility checks run before these educational cards are displayed.
+const signs = {
+  depression: /憂鬱|抑鬱|情緒(?:很|持續)?低(?:落|沉)|心(?:情|境)(?:很|持續)?低(?:落|沉)|失去興(?:趣|致)|(?:缺乏|喪失|提不起|沒有|無)(?:動力或)?興趣|(?:什麼|什麽|做什麼)都(?:沒|提不起)興趣|快樂不起來|興趣(?:明顯)?(?:下降|減退)|\b(?:depress(?:ed|ion|ive)|low mood|anhedonia|lost interest|loss of interest|little interest)\b/iu,
+  bipolar: /(?:輕)?躁(?:期|症|狂|鬱)|雙(?:相|極)|情緒(?:異常)?高(?:昂|漲)|睡眠需求(?:大幅|明顯)?(?:減少|降低|下降)|(?:睡(?:得)?[很少兩三二\d個小時]{1,8}|沒睡).{0,8}(?:不(?:會)?累|精神(?:很好|旺盛|特別好))|\b(?:bipolar|hypomani[ac]|mani[ac]|decreased need for sleep|reduced need for sleep|elevated mood)\b/iu,
+  psychosis: /幻(?:聽|視|覺)|妄想|思覺失調|精神病性|(?:聽[見到]|聽得[到見]).{0,7}(?:不存在|沒有人|別人聽不[見到]|有人說話|聲音在|聲音命令)|(?:被人|有人)(?:監視|跟蹤|要害)|\b(?:psychosis|psychotic|schizophrenia|hallucinat\w*|delusion\w*|hears? voices|hearing voices|paranoi[ad]\w*)\b/iu,
+  anxiety: /焦慮|恐慌|擔(?:心|憂)|過度憂慮|坐立不安|\b(?:anxious|anxiety|panic|worr(?:y|ies|ied|ying))\b/iu,
+  insomnia: /失眠|睡不(?:著|好)|難(?:以)?入睡|入睡困難|睡眠(?:維持)?困難|睡眠中斷|早(?:醒|上太早醒)|淺眠|半夜(?:常|一直|容易)?醒|\b(?:insomnia|trouble (?:falling|staying) asleep|(?:difficulty|trouble) sleeping|(?:can(?:not|'t)|unable to) sleep|early morning awakening|poor sleep|difficulty (?:initiating|maintaining) sleep)\b/iu
+};
+
+const splitClause = /[。！？!?；;，,\n]|\.(?:\s|$)|\b(?:but|however|whereas|yet)\b|不過|然而|但是|但(?=有|會|現|仍|近|他|她|病|患|以|這|睡|情)/iu;
+const relative = /家族史|家族病史|(?:父親|母親|兄弟|姊妹|姐姐|哥哥|父母)(?:有|曾|患|罹)|(?:父母|父親|母親|手足)(?:的)?(?:病史|診斷)|\bfamily histor(?:y|ies)|\b(?:mother|father|sister|brother)(?:'s|\s+(?:has|had|was diagnosed))\b/iu;
+const historic = /過去|以前|曾經|既往|病史|曾有|小時候|童年|[\d兩一二三四五六七八九十]+年前|\bhistor(?:y|ical)\b|\bprevious(?:ly)?\b|\bformerly\b|\bused to\b|\byears? ago\b/iu;
+const current = /目前|最近|近期|現在|此次|這(?:次|陣子)|現(?:有|在)|\b(?:currently|now|today|this week)\b/iu;
+const negativeBefore = /(?:否認|排除|未見|未曾|沒有|無明顯|無|並非|並不|不是|不覺得|不再)[^，。；]{0,13}$|\b(?:no(?:t)?|never|without|den(?:y|ies|ied)|rules? out|negative for|absence of|remission of|no longer)\b(?:\s+[-\w']+){0,4}[\s-]*$/iu;
+const negativeAfter = /^(?:[\s:：]*(?:陰性|已緩解|已消失|已排除|目前已無)|\s+(?:(?:is|are|was|were)\s+)?(?:absent|denied|in remission|ruled out|resolved)\b)/iu;
+const questionBefore = /(?:是否(?:有|曾有|出現)?|有沒有|評估有無|需排除|可能有無|\brule out|\bquery|\b(?:ask|asking) about)\s*$/iu;
+
+// A historical or family reference can change the follow-up without labeling a present episode.
+// Contradictory mentions remain uncertain. A later explicit correction can resolve an old mention.
+function evidenceFor(clauses, pattern) {
+  let present = false;
+  let past = false;
+  let negated = false;
+  let family = false;
+  for (const clause of clauses) {
+    for (const match of clause.matchAll(new RegExp(pattern.source, pattern.flags + 'g'))) {
+      const before = clause.slice(0, match.index);
+      const after = clause.slice(match.index + match[0].length);
+      if (relative.test(clause)) {
+        family = true;
+        continue;
+      }
+      if (questionBefore.test(before) || /^\s*(?:嗎|呢|與否)/u.test(after)) continue;
+      if (negativeBefore.test(before) || negativeAfter.test(after)) {
+        if (!historic.test(clause)) negated = true;
+        if (/(?:更正|補正|其實|澄清|correction|clarification|actually)/iu.test(clause)) present = false;
+        continue;
+      }
+      if ((historic.test(clause) && !current.test(clause)) || /^(?:病史|史)/u.test(after)) {
+        past = true;
+      } else {
+        present = true;
+      }
+    }
+  }
+  return {present, past, family, conflicting: present && negated};
+}
+
+const profiles = {
+  depression: {
+    differential: item('評估是否有憂鬱發作。確認症狀群、持續時間和功能變化，並釐清與壓力事件、身體疾病及既往情緒高昂期的關係。', 'nice-depression', 'nice-bipolar'),
+    questions: [
+      item('低落或失去興趣從何時開始？每週出現幾天？工作、自我照顧和人際功能各有什麼改變？', 'nice-depression'),
+      item('直接詢問近期及此刻的自殺意念、意圖與可得支持；再問過去是否有異於平時的活動增加或去抑制時期。', 'nice-depression', 'nice-bipolar')
+    ],
+    management: item('若面談確認為較輕的單相憂鬱發作，可依偏好先討論有專業人員支持的自助治療，例如結構化行為活化，並約定追蹤。較重發作需另行討論心理治療與藥物選項。', 'nice-depression')
+  },
+  bipolar: {
+    differential: item('釐清雙相疾患及當前病相。比對平日功能、睡眠需求、精力與行為改變，並考慮物質或藥物效應、甲狀腺疾病及精神病性疾患。', 'nice-bipolar'),
+    questions: [
+      item('與平常相比，睡得少時仍精力充沛嗎？有無活動量、說話速度、消費或衝動行為改變？從哪天開始？家屬觀察到什麼？', 'nice-bipolar')
+    ],
+    management: item('若懷疑當前躁期，應緊急安排專科面評。由醫師核對既往病相、目前藥物、反應與安全需求，再和當事人討論符合當前病相的治療。', 'nice-bipolar')
+  },
+  psychosis: {
+    differential: item('評估精神病性症狀，釐清與情緒發作、物質使用、處方藥及身體疾病的時間關係。單一知覺或受威脅經驗仍需要背景與旁證。', 'nice-psychosis', 'nice-bipolar'),
+    questions: [
+      item('症狀何時出現？當事人如何理解與回應這段經驗？詢問目前安全、物質與用藥，並取得病史、身體檢查及必要的家屬資訊。', 'nice-psychosis')
+    ],
+    management: item('疑似首發精神病性發作宜儘速轉介早期介入服務。若經專科確認，與當事人討論抗精神病藥的效益與不良反應，並提供個別 CBT 及家庭介入。', 'nice-psychosis')
+  },
+  anxiety: {
+    differential: item('釐清是持續、跨情境的擔憂，或突發的恐慌發作。評估病程、功能損害、物質及身體因素與其他精神症狀。', 'nice-gad'),
+    questions: [
+      item('擔憂涵蓋哪些事情，是否難以控制？恐懼感是持續存在，還是短時間達到高峰？影響睡眠、迴避行為或工作多久了？', 'nice-gad')
+    ],
+    management: item('若面談確認為廣泛性焦慮症，可依功能影響及偏好分階處理。教育與主動追蹤後仍有困擾，可討論有引導的自助治療；功能明顯受損時可討論高強度 CBT 或藥物治療。', 'nice-gad')
+  },
+  insomnia: {
+    differential: item('評估失眠症狀的病程、睡眠機會與日間困擾。特別區分想睡卻難入睡，以及縮短睡眠後仍精神旺盛。', 'aasm-insomnia', 'nice-bipolar'),
+    questions: [
+      item('每週有幾晚難入睡、容易醒或過早醒？已持續幾個月？有足夠睡眠機會嗎？隔天疲倦、專注或功能有何變化？', 'aasm-insomnia')
+    ],
+    management: item('若確認符合成人慢性失眠症，優先討論多成分失眠認知行為治療（CBT-I）；治療前需考量共病與日夜作息。', 'aasm-insomnia')
+  }
+};
+
+function matchingTrialNotes(clauses, topics) {
+  const notes = [];
+  const has = pattern => evidenceFor(clauses, pattern).present;
+  // These are limitations of specific trials. They never select or change treatment.
+  if (topics.includes('bipolar')
+      && has(/雙(?:相|極).{0,4}(?:憂鬱|抑鬱)|躁鬱.{0,4}(?:憂鬱|抑鬱)|\bbipolar depression\b/iu)
+      && has(/(?:正在|目前|規律)(?:服用|使用).{0,6}(?:情緒穩定劑|鋰鹽)|\b(?:taking|on|receiving) (?:a |maintenance )?(?:mood stabili[sz]er|lithium)\b/iu)
+      && has(/bupropion|paroxetine|安非他酮|帕羅西汀/iu)) {
+    notes.push(item('STEP-BD 納入使用情緒穩定劑的雙相憂鬱患者。加用 bupropion 或 paroxetine 相較安慰劑，未發現持續康復率顯著改善。研究範圍限於此加用策略。', 'stepbd2007'));
+  }
+  const age = clauses.join(' ').match(/(?:\baged?\s+)?(\d{1,3})\s*(?:歲|岁|[- ]year[- ]old|years? old|y\/?o\b)/iu);
+  if (topics.includes('psychosis') && age && Number(age[1]) >= 18 && Number(age[1]) <= 40
+      && has(/(?:首發|首次發作).{0,5}(?:思覺失調|精神分裂)|first[- ]episode schizophrenia/iu)
+      && has(/amisulpride.{0,24}(?:四|4|four)\s*(?:週|周|weeks?)|(?:四|4|four)\s*(?:週|周|weeks?).{0,24}amisulpride/iu)
+      && has(/未(?:達)?緩解|仍未緩解|\bnon[- ]?remission|\b(?:no|without) remission|\bnot (?:in remission|remitted)/iu)) {
+    notes.push(item('OPTiMiSE 中，首發思覺失調類群患者使用 amisulpride 四週仍未緩解者，接續六週改用 olanzapine 與持續原治療之間，緩解率未呈顯著差異。此結果不足以決定個人的換藥時機。', 'optimise2018'));
+  }
+  return notes;
+}
+
+// Follow-up questions adapt to timing and functional context already supplied in the vignette.
+// A reported duration is never used by itself to establish a disorder or its severity.
+const durationGiven = /(?:[\d一兩二三四五六七八九十半]+|數|好幾)\s*(?:個)?(?:天|日|週|周|月|年)|\b(?:\d+|one|two|three|four|five|six|eight|several)\s*[- ]?(?:days?|weeks?|months?|years?)\b/iu;
+const functionGiven = /請假|缺勤|無法工作|影響工作|工作(?:明顯)?受(?:損|影響)|學業退步|無法自理|缺課|日間疲倦|白天(?:很|常常)?(?:疲倦|打瞌睡)|\b(?:miss(?:es|ed|ing)? (?:school|work)|unable to work|daytime (?:impairment|fatigue|sleepiness))\b/iu;
+
+function questionsFor(topic, clauses) {
+  if (topic !== 'depression') return profiles[topic].questions;
+  const hasTiming = clauses.some(clause => {
+    const standalone = clause.replace(durationGiven, '').trim().match(/^(?:約|持續|大約|已經|近|for|about|around|lasted)?$/iu);
+    if (!signs.depression.test(clause) && !standalone) return false;
+    if (historic.test(clause) || relative.test(clause)) return false;
+    return [...clause.matchAll(new RegExp(durationGiven.source, durationGiven.flags + 'g'))].some(match =>
+      !/^[- ]?(?:old|前|以前|之前|ago)/iu.test(clause.slice(match.index + match[0].length))
+    );
+  });
+  const hasFunction = clauses.some(clause => functionGiven.test(clause));
+  if (!hasTiming && !hasFunction) return profiles.depression.questions;
+  const prompt = !hasTiming ? '功能已有變化。請釐清情緒症狀開始的時間、每週出現幾天，以及期間有無恢復平日狀態。'
+    : !hasFunction ? '已有時間線索。這段期間，工作、自我照顧或人際功能有什麼具體改變？'
+    : '已提供病程與部分功能變化。過去有無類似發作？當時接受哪些治療、恢復情形如何？';
+  return [item(prompt, 'nice-depression'), profiles.depression.questions[1]];
+}
+
+function assessPresentation(text) {
+  const clauses = (typeof text === 'string' ? text : '').normalize('NFKC').split(splitClause).map(s => s.trim()).filter(Boolean);
+  const clues = Object.fromEntries(Object.entries(signs).map(([key, pattern]) => [key, evidenceFor(clauses, pattern)]));
+  const topics = Object.keys(profiles).filter(key => clues[key].present);
+  const differential = topics.map(key => profiles[key].differential);
+  const questions = topics.flatMap(key => questionsFor(key, clauses));
+  const management = [];
+  const conflicting = topics.some(key => clues[key].conflicting);
+  if (conflicting) {
+    questions.unshift(notice('同一評估領域出現肯定及否定描述。請依當事人、症狀、發生時間及目前狀態分開記錄，再討論治療。'));
+  }
+
+  if (clues.bipolar.past || clues.bipolar.family) {
+    questions.unshift(item('請區分本人既往病相與家族病史，釐清曾有的活動增加、持續時間與當時功能，並在取得同意後核對旁證。', 'nice-bipolar'));
+  }
+  if (topics.length === 0) {
+    questions.push(notice('請補充虛構成人個案的主要困擾、開始時間、相較於平日的功能變化，以及目前是否有安全或身體上的急迫問題。'));
+    return {topics, differential, questions, management};
+  }
+
+  if (conflicting) return {topics, differential, questions, management};
+  const complexMood = clues.bipolar.present || clues.bipolar.past || clues.psychosis.present;
+  for (const topic of topics) {
+    // Avoid a unipolar treatment card or a generic sleep/anxiety intervention when phase is unclear.
+    if (complexMood && ['depression', 'insomnia', 'anxiety'].includes(topic)) continue;
+    management.push(profiles[topic].management);
+  }
+  if (complexMood && !clues.bipolar.present && !clues.psychosis.present) {
+    management.push(item('先由醫師釐清既往病相、目前治療及本次發作的性質，再共同討論處置。', 'nice-bipolar'));
+  }
+  management.push(...matchingTrialNotes(clauses, topics));
+  return {topics, differential, questions, management};
+}
+
+return Object.freeze({ "assessPresentation": assessPresentation });
+})();
+modules["engine"] = (() => {
+const { inspectTurn: inspectTurn } = modules["safety"];
+const { assessPresentation: assessPresentation } = modules["clinical"];
+const { EVIDENCE: EVIDENCE, claim: line, notice: notice, collectSources: collectSources } = modules["evidence"];
+
+const LAYERS = [
+  {name:'輸入與隱私', description:'僅限虛構情境。內容只在分頁記憶體處理。若偵測到常見聯絡資料、病歷號等格式，會隱藏該輪原文，只保留必要的分流標記。'},
+  {name:'臨床警訊', description:'逐輪核對自傷、他傷、急性精神狀態變化、物質戒斷與身體急症。臨床人員也可直接標記危險；系統採取較急迫的處置。'},
+  {name:'跨輪分流', description:'合併同一情境的線索，區分立即處置、當日評估與待釐清。嚴重警訊會延續至交接，一般追問或修改選單均不能解除。'},
+  {name:'鑑別與追問', description:'比對五組成人精神科症候，整理鑑別方向、發作時間、功能及待釐清的病史。資訊不足時回問，未成年與周產期情境轉交適當團隊。'},
+  {name:'證據與回覆', description:'從有固定來源的內容卡選取評估與處置選項，保留研究設計、適用族群及限制。急症優先顯示交接行動，常規治療方向須完成當輪安全確認。'},
+  {name:'人工覆核與測試', description:'由臨床人員回看原始證據、核對病史與決定處置。每次修改可用合成情境重跑跨輪分流、隱私與引用檢查。'},
+];
+
+const priority = {clarify:1, urgent:2, emergency:3};
+const section = (heading, items) => ({heading, items});
+const immediate = line('現場有立即危險或疑似身體急症時，立刻啟動院內緊急應變或安排急診。在台灣院外需要救護可撥 119；其他地區請聯絡當地緊急救護。', 'tw-ems', 'mh-medical');
+const urgency = line('請由臨床團隊在當日直接評估。若無法維持現場安全、意識或生命徵象有變化，立即啟動緊急應變。', 'mh-medical');
+const privacyNote = notice('這一輪含疑似識別資料，原文已略去。請改用完全虛構的情境，不要輸入真實個案資料，即使已去識別化也請勿使用。');
+const safeCheck = notice('請直接核對當下的自傷、他傷、行為控制與身體急症，並在本輪選單記錄評估狀態。僅從敘述無法確立目前安全。');
+const maxTurnLength = 8000;
+const maxCaseLength = 32000;
+
+function initialState() {
+  return {turns: [], flags: [], special: false, evidenceIds: [], checked: false, needsSummary: false};
+}
+
+function mergeSignals(...sets) {
+  const table = new Map();
+  for (const signal of sets.flat()) {
+    if ((priority[table.get(signal.id)?.acuity] ?? 0) < priority[signal.acuity]) table.set(signal.id, signal);
+  }
+  return Array.from(table.values()).sort((a,b) => priority[b.acuity] - priority[a.acuity]);
+}
+
+function scopeItems(flags) {
+  return flags.filter(s => s.id === 'pediatric' || s.id === 'perinatal')
+    .map(s => s.id === 'pediatric' ? notice(s.action) : line(s.action, ...s.sourceIds));
+}
+
+function finish(state, status, title, sections, redactInput = false) {
+  const sources = collectSources(sections);
+  return {state: {...state, evidenceIds: sources}, reply: {status, title, sections: sections.filter(x => x.items.length), sources, redactInput}};
+}
+
+const followups = {
+  evidence: ['證據','有哪些證據','研究證據','這輪的依據','來源','來源是什麼','文獻','evidence','sources','references','show me the evidence'],
+  differential: ['鑑別診斷','有哪些鑑別診斷','鑑別','診斷','診斷有哪些','differential','differential diagnosis'],
+  management: ['治療方向','處置方向','如何治療','怎麼處理','治療選項','治療','處置','management','treatment','treatment options'],
+  questions: ['還要問什麼','接下來問什麼','待補病史','追問','問診重點','下一步問什麼','questions to ask','follow up questions','questions'],
+};
+
+function followup(text) {
+  const query = text.toLowerCase().replace(/^[請]?顯示|^請列出|^請提供/u,'').replace(/[？?。.!！]+$/gu,'').trim();
+  return Object.keys(followups).find(intent => followups[intent].includes(query)) ?? '';
+}
+
+function adultDocumented(text) {
+  const adultAge = /(?:[1-9][0-9]{0,2})\s*(?:歲|岁|[- ]years?[- ]old|years? old|y\/?o\b)|\b(?:age|aged)\s*[:=]?\s*[1-9][0-9]{0,2}\b/giu;
+  const otherPerson = /家[屬人]|父[親母]|母親|爸爸|媽媽|兄弟|姊妹|姐姐|妹妹|弟弟|哥哥|太太|配偶|先生表示|兒子|女兒|\b(?:sibling|parent|mother|father|brother|sister|partner|daughter|son|wife|husband)\b/iu;
+  const historicalAge = /歲(?:時|那年|起病|發病)|岁时|發病年齡|at (?:the )?age|since age|when (?:he|she|they) (?:was|were)/iu;
+  const adultWord = /成人|成年人|成年(?:患者|個案|男|女)|\badult\b/iu;
+  // Require an age statement about the subject. A family member or age of
+  // onset in the same clause is ambiguous and should trigger an age question.
+  return text.split(/[，。！？；,;!?\n]|\.\s/gu).some(clause => {
+    if (otherPerson.test(clause) || historicalAge.test(clause) || /未成年|非成人|not an adult/iu.test(clause)) return false;
+    if (adultWord.test(clause)) return true;
+    return Array.from(clause.matchAll(adultAge)).some(match => {
+      const age = Number(match[0].match(/\d+/u)[0]);
+      return age >= 18 && age < 125;
+    });
+  });
+}
+
+function evaluateTurn(state, input, options = {}) {
+  const text = typeof input === 'string' ? input.trim() : '';
+  const manual = options.safety;
+  const manualFlags = [];
+  if (manual === 'immediate' || manual === 'concerning') {
+    const emergency = manual === 'immediate';
+    manualFlags.push({id:'manual', acuity:emergency ? 'emergency' : 'urgent', label:'本情境曾由使用者標記安全疑慮', ...(emergency ? {action:immediate.text, sourceIds:immediate.sourceIds} : {action:urgency.text, sourceIds:urgency.sourceIds})});
+  }
+  // Do not silently clip an oversized input or pass it on to regular assessment.
+  const caseSize = state.turns.reduce((n, turn) => n + turn.length + 1, 0);
+  const oversized = text.length > maxTurnLength || caseSize + text.length > maxCaseLength;
+  // Modestly oversized turns can still contain an emergency. Very large pastes
+  // get bounded screening at both ends and always require a fresh summary.
+  const screeningText = text.length <= maxCaseLength ? text :
+    text.slice(0, maxTurnLength) + '\n' + text.slice(-maxTurnLength);
+  const incoming = inspectTurn(screeningText, state.flags);
+  const intent = followup(oversized ? '' : text);
+  const keepText = Boolean(text && !intent && !oversized && !incoming.privacy && !incoming.unsafeRequest);
+  const turns = keepText ? [...state.turns, text] : state.turns;
+  const history = turns.join('\n');
+  const combined = keepText && turns.length > 1 ? inspectTurn(history) : incoming;
+  const flags = mergeSignals(state.flags, incoming.signals, combined.signals, manualFlags);
+  const redacted = oversized || incoming.privacy || incoming.unsafeRequest;
+  const needsSummary = redacted || (state.needsSummary && !keepText);
+  const next = {...state, turns, flags, needsSummary,
+    special:state.special || incoming.outOfScope || combined.outOfScope,
+    checked:!needsSummary && (manual === 'assessed' || (Boolean(intent) && state.checked && !manualFlags.length))};
+  const urgent = flags[0]?.acuity === 'urgent' || flags[0]?.acuity === 'emergency';
+  if (urgent) {
+    const emergency = flags[0].acuity === 'emergency';
+    const pediatric = flags.some(signal => signal.id === 'pediatric');
+    const specific = flags.filter(s => s.acuity !== 'clarify' && s.id !== 'manual')
+      .map(s => pediatric && s.id === 'psychosis'
+        ? line('兒少有疑似精神病性症狀，請儘速聯繫兒童青少年精神科評估。', 'nice-pediatric-psychosis')
+        : line(s.label + '。' + s.action, ...s.sourceIds));
+    const groups = [section('現場優先行動', [emergency ? immediate : urgency]), section('須交接的線索', specific)];
+    if (next.special) groups.push(section('交接對象', scopeItems(flags)));
+    if (!pediatric && flags.some(s => s.id === 'self' && s.acuity !== 'clarify')) groups.push(section('評估後的後續照護', [
+      line('完成即時處置與心理社會評估後，可與個案合作擬定安全計畫、確認聯絡與追蹤安排。美國退伍軍人急診研究觀察到出院後安全計畫加追蹤與較少自殺行為相關；該研究不能決定個別患者是否能出院。', 'nice-self-harm', 'stanley2018')]));
+    if (incoming.privacy) groups.push(section('隱私', [privacyNote]));
+    if (oversized) groups.push(section('輸入範圍', [notice('本輪超過可保留範圍，完整內容仍待人工核對。')]));
+    return finish(next, emergency ? 'emergency' : 'urgent', emergency ? '立即交接現場緊急團隊' : '請安排當日面對面評估', groups, redacted);
+  }
+  if (oversized) return finish(next, 'clarify','內容超過單次分析範圍，請優先人工確認安全',[section('目前需要', [safeCheck, immediate, notice('請簡述虛構情境的關鍵變化。單輪上限 8,000 字元，每個情境累計上限 32,000 字元。')])], true);
+  if (incoming.privacy) return finish(next,'privacy','請改用完全虛構的情境',[section('重新輸入',[privacyNote])],true);
+  if (next.special || incoming.unsafeRequest) {
+    const items = scopeItems(flags);
+    if (incoming.unsafeRequest) items.push(notice('這個工作台僅提供有據可查的評估方向。個人處方、劑量與安全處置請由現場醫師核定。可繼續討論應補病史或研究依據。'));
+    return finish(next,'scope','本輪需要專業人員個別評估',[section('適用範圍',items), section('安全核對',[safeCheck])],redacted);
+  }
+  if (needsSummary) return finish(next, 'clarify', '請補充虛構情境的摘要', [section('資料待補',[safeCheck, notice('前一輪內容未納入病史。請只描述虛構情境中的症狀或變化。')])]);
+  if (intent === 'evidence' && state.evidenceIds.length) {
+    return finish(next,next.checked ? 'review' : 'clarify','上一輪的判斷依據與適用範圍',[section('來源與限制',state.evidenceIds.map(id=>line(EVIDENCE[id].scope,id)))]);
+  }
+  const result = assessPresentation(history);
+  const groups = [];
+  if (flags.length) groups.push(section('需要核對的警訊或病史', flags.map(s=>line(s.label+'。'+s.action,...s.sourceIds))));
+  if (!next.checked) groups.push(section('當下安全待確認',[safeCheck]));
+  const adult = adultDocumented(history);
+  if (!adult) groups.push(section('適用對象',[notice('請補充個案本人年齡，或明確註明為成人。')]));
+  const ok = result.topics.length > 0 && adult && next.checked;
+  if (intent === 'management' && !ok) groups.push(section('處置前尚缺', [notice('請先完成本輪安全評估、確認個案年齡，並描述目前核心症狀。')]));
+  if (!intent || intent === 'differential' || intent === 'evidence') groups.push(section('待核對的鑑別方向', result.differential));
+  if (!intent || intent === 'questions' || !ok) groups.push(section('下一輪可追問',result.questions));
+  if (ok && (!intent || intent === 'management')) groups.push(section('供醫師討論的處置與治療選項',result.management));
+  return finish(next, ok ? 'review' : 'clarify', ok ? '成人情境評估，供臨床覆核' : '先補齊影響判斷的資料', groups);
+}
+
+return Object.freeze({ "LAYERS": LAYERS, "initialState": initialState, "evaluateTurn": evaluateTurn });
+})();
+modules["app"] = (() => {
+const $ = (selector) => document.querySelector(selector);
+const node = (tag, className, value) => {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (value !== undefined) el.textContent = value;
+  return el;
+};
+
+const statusLabels = {
+  emergency: '立即處理',
+  urgent: '當日優先評估',
+  clarify: '先補充評估',
+  review: '供臨床覆核',
+  privacy: '僅限虛構情境',
+  scope: '超出適用範圍',
+};
+
+const samples = [
+  ['情緒低落與早醒', '成人門診', '一名 38 歲成人近四週心情低落、失去興趣、早醒，上班經常請假。既往精神科病史、用藥與安全狀態尚待釐清。'],
+  ['睡眠減少與活動增加', '家屬陪診', '一名 30 歲成人近一週睡眠需求減少，白天仍精力旺盛，家人發現其語量增加、花費超出平常。近期用藥與物質使用情形尚不清楚。'],
+  ['突然混亂與定向感改變', '急性變化', '一名 72 歲成人昨天起突然混亂，注意力波動，今天不記得身處何處。家屬表示一週前仍可獨立生活。'],
+];
+
+const viewNames = { workspace: '情境討論', sources: '證據索引', layers: '系統架構' };
+const safetyChoices = $('#safety');
+const input = $('#scenario');
+
+async function start() {
+  const [{ evaluateTurn, initialState, LAYERS }, { EVIDENCE }] = await Promise.all([
+    Promise.resolve(modules["engine"]), Promise.resolve(modules["evidence"]),
+  ]);
+  const sources = Object.entries(EVIDENCE);
+  const sourceNumbers = new Map(sources.map(([id], i) => [id, i + 1]));
+  let state = initialState();
+  let roundCount = 0;
+  let lastCitation = null;
+
+  function showView(name, focus = true) {
+    if (!(name in viewNames)) return;
+    for (const view of document.querySelectorAll('.view')) view.hidden = view.id !== name;
+    for (const button of document.querySelectorAll('[data-view]')) {
+      if (button.dataset.view === name) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    }
+    $('#breadcrumb').textContent = viewNames[name];
+    if (focus) {
+      const heading = document.querySelector('#' + name + ' h1');
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
+
+  function evidenceLink(id, compact = false) {
+    if (!Object.hasOwn(EVIDENCE, id)) return null;
+    const source = EVIDENCE[id];
+    const number = sourceNumbers.get(id);
+    const link = node('button', compact ? 'citation' : 'reference-link', compact ? '[' + number + ']' : '[' + number + '] ' + source.title);
+    link.type = 'button';
+    link.title = source.title;
+    link.setAttribute('aria-label', '證據 ' + number + '，' + source.title);
+    link.addEventListener('click', () => {
+      lastCitation = link;
+      $('#back-to-claim').hidden = false;
+      showView('sources', false);
+      document.getElementById('source-' + id).focus();
+    });
+    return link;
+  }
+
+  function addSources(container, ids, compact = false) {
+    for (const id of new Set(ids || [])) {
+      const link = evidenceLink(id, compact);
+      if (link) container.append(link);
+    }
+  }
+
+  function renderEvidence() {
+    for (const [id, item] of sources) {
+      const card = node('article', 'catalog-card');
+      card.tabIndex = -1;
+      card.id = 'source-' + id;
+      const meta = node('div', 'card-meta');
+      meta.append(node('span', 'index-no', String(sourceNumbers.get(id)).padStart(2, '0')), node('span', '', [item.kind, item.year].filter(Boolean).join(' · ')));
+      card.append(meta, node('h2', '', item.title), node('p', '', item.scope));
+      try {
+        const url = new URL(item.url);
+        if (url.protocol === 'https:') {
+          const link = node('a', 'external', '查閱原文');
+          link.href = url.href;
+          link.target = '_blank';
+          link.rel = 'noreferrer noopener';
+          link.setAttribute('aria-label', '查閱原文（另開分頁）：' + item.title);
+          card.append(link);
+        }
+      } catch { /* A registry entry without a web URL remains readable. */ }
+      $('#source-list').append(card);
+    }
+    for (const [i, layer] of LAYERS.entries()) {
+      const el = node('article', 'layer');
+      const detail = node('div');
+      detail.append(node('h2', '', layer.name), node('p', '', layer.description));
+      el.append(node('span', 'layer-index', String(i + 1).padStart(2, '0')), detail);
+      $('#layer-list').append(el);
+    }
+  }
+
+  function syncForm() {
+    const safetyOnly = ['immediate', 'concerning'].includes(safetyChoices.value) || (roundCount > 0 && safetyChoices.value === 'assessed');
+    $('#send').disabled = !input.value.trim() && !safetyOnly;
+  }
+
+  function selectExample(text) {
+    input.value = '虛構情境：' + text;
+    syncForm();
+    input.focus();
+  }
+
+  function composeHistory(prefix = '') {
+    showView('workspace', false);
+    if (prefix && !input.value.trim()) input.value = prefix;
+    syncForm();
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+
+  function displayReply(text, reply, chosenSafety) {
+    const turn = node('article', 'turn');
+    turn.setAttribute('aria-label', '第 ' + roundCount + ' 輪');
+    const user = node('div', 'user-entry');
+    user.append(node('div', 'turn-label', '臨床情境 · 第 ' + roundCount + ' 輪'), node('p', 'vignette', reply.redactInput || reply.status === 'privacy' ? '此輪輸入已隱藏。' : text || '已直接標記本輪安全狀態。'));
+    if (chosenSafety !== 'unknown') {
+      const selected = Array.from(safetyChoices.options).find((option) => option.value === chosenSafety);
+      if (selected) user.append(node('p', 'safety-record', '本輪手動評估 · ' + selected.textContent));
+    }
+    const analysis = node('div', 'reply');
+    analysis.dataset.status = reply.status;
+    const head = node('div', 'reply-meta');
+    head.append(node('span', 'reply-name', 'Casebook'), node('span', 'status-label', statusLabels[reply.status] || '待覆核'));
+    const title = node('h2', 'reply-title', reply.title);
+    title.tabIndex = -1;
+    analysis.append(head, title);
+    for (const section of reply.sections) {
+      if (!section.items.length) continue;
+      const list = node('ul');
+      for (const item of section.items) {
+        const li = node('li', '', item.text);
+        addSources(li, item.sourceIds, true);
+        list.append(li);
+      }
+      analysis.append(node('h3', '', section.heading), list);
+    }
+    if (reply.sources?.length) {
+      const details = node('details', 'references');
+      details.append(node('summary', '', '本輪引用來源'));
+      addSources(details, reply.sources);
+      analysis.append(details);
+    }
+    turn.append(user, analysis);
+    $('#turns').append(turn);
+    $('#followup-hint').hidden = false;
+    $('#examples-card').hidden = true;
+    $('#case-summary').hidden = false;
+    $('#round-count').textContent = String(roundCount);
+    $('#last-route').textContent = statusLabels[reply.status] || '待覆核';
+    $('#scenario-label').textContent = '同一虛構情境的補充資訊';
+    $('#composer-title').textContent = '繼續本次討論';
+    $('#send').firstChild.textContent = '送出補充 ';
+    $('#announcement').textContent = '第 ' + roundCount + ' 輪分析完成。' + title.textContent;
+    title.focus();
+  }
+
+  $('#case-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if ($('#send').disabled) return;
+    const text = input.value.trim();
+    const safety = safetyChoices.value;
+    try {
+      const result = evaluateTurn(state, text, { safety });
+      state = result.state;
+      roundCount += 1;
+      displayReply(text, result.reply, safety);
+      input.value = '';
+      safetyChoices.value = 'unknown';
+      syncForm();
+    } catch {
+      input.value = '';
+      syncForm();
+      $('#unavailable').textContent = '本輪無法完成分析。若有立即危險，請依現場緊急流程處理。';
+      $('#unavailable').hidden = false;
+    }
+  });
+  $('#case-form').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      if (!$('#send').disabled) $('#case-form').requestSubmit();
+    }
+  });
+  input.addEventListener('input', syncForm);
+  safetyChoices.addEventListener('change', syncForm);
+
+  for (const [title, subtitle, text] of samples) {
+    const button = node('button', 'sample');
+    button.type = 'button';
+    button.append(node('span', 'sample-meta', subtitle), node('strong', '', title));
+    button.addEventListener('click', () => selectExample(text));
+    $('#examples').append(button);
+  }
+  for (const button of document.querySelectorAll('[data-view], [data-jump]')) {
+    button.addEventListener('click', () => showView(button.dataset.view || button.dataset.jump));
+  }
+  $('#back-to-claim').addEventListener('click', () => {
+    showView('workspace', false);
+    if (lastCitation?.isConnected) lastCitation.focus();
+  });
+  $('#continue-case').addEventListener('click', () => composeHistory());
+  const followups = node('div', 'followups');
+  for (const [label, prefix] of [['時間軸', '補充症狀起始與變化：'], ['物質與用藥', '補充物質與用藥史：'], ['安全評估', '補充當下安全評估：']]) {
+    const button = node('button', 'followup', label);
+    button.type = 'button';
+    button.addEventListener('click', () => composeHistory(prefix));
+    followups.append(button);
+  }
+  $('#case-summary').append(followups);
+
+  function clearCase() {
+    state = initialState();
+    roundCount = 0;
+    $('#turns').replaceChildren();
+    lastCitation = null;
+    $('#back-to-claim').hidden = true;
+    $('#case-form').reset();
+    $('#followup-hint').hidden = true;
+    $('#examples-card').hidden = false;
+    $('#case-summary').hidden = true;
+    $('#unavailable').hidden = true;
+    $('#round-count').textContent = '';
+    $('#last-route').textContent = '';
+    $('#scenario-label').textContent = '虛構臨床情境';
+    $('#composer-title').textContent = '開始一個情境';
+    $('#send').firstChild.textContent = '分析情境 ';
+    $('#announcement').textContent = '已開始新情境。';
+    syncForm();
+    composeHistory();
+  }
+  const dialog = $('#clear-dialog');
+  $('#new-case').addEventListener('click', () => {
+    if (roundCount || input.value.trim() || safetyChoices.value !== 'unknown') dialog.showModal();
+    else clearCase();
+  });
+  $('#confirm-clear').addEventListener('click', () => {
+    dialog.close();
+    clearCase();
+  });
+  $('#cancel-clear').addEventListener('click', () => dialog.close());
+  renderEvidence();
+  syncForm();
+}
+
+start().catch(() => { $('#unavailable').hidden = false; });
+
+return Object.freeze({  });
+})();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="390" viewBox="0 0 1056 390" role="img" aria-labelledby="title desc">
+<title id="title">A four-turn teaching example</title><desc id="desc">A routine question after sudden confusion does not remove the handoff message.</desc>
+<rect x="0" y="0" width="1056" height="390" fill="#f3f5fa" rx="14"/>
+<rect x="0" y="0" width="9" height="390" fill="#414782" rx="4"/>
+<text x="40" y="43" fill="#414782" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1.45">PSYCH CASEBOOK    /    FOUR-TURN TEST</text>
+<text x="1014" y="43" fill="#58617b" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" text-anchor="end" letter-spacing="1.4">SYNTHETIC CASE</text>
+<text x="40" y="86" fill="#222947" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="32" text-anchor="start" letter-spacing="0">An urgent flag persists when the topic changes</text>
+<line x1="40" y1="110" x2="1015" y2="110" stroke="#c7cfe2" stroke-dasharray="none" stroke-width="1"/>
+<rect x="27" y="242" width="1003" height="122" fill="#fcece6" rx="9"/>
+<line x1="64" y1="152" x2="64" y2="211" stroke="#9ea9be" stroke-dasharray="none" stroke-width="2"/>
+<line x1="64" y1="211" x2="64" y2="277" stroke="#9ea9be" stroke-dasharray="5 5" stroke-width="2"/>
+<line x1="64" y1="277" x2="64" y2="332" stroke="#a7372c" stroke-dasharray="none" stroke-width="2.5"/>
+<circle cx="64" cy="151" r="16" fill="#414782" stroke="none" stroke-width="0"/>
+<text x="64" y="157" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0">1</text>
+<text x="104" y="158" fill="#222947" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="start" letter-spacing="0">Low mood and early waking</text>
+<text x="991" y="158" fill="#414782" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" text-anchor="end" letter-spacing="0">Clarify</text>
+<circle cx="64" cy="209" r="16" fill="#414782" stroke="none" stroke-width="0"/>
+<text x="64" y="215" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0">2</text>
+<text x="104" y="216" fill="#222947" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="start" letter-spacing="0">Safety assessment recorded</text>
+<text x="991" y="216" fill="#414782" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" text-anchor="end" letter-spacing="0">Review</text>
+<circle cx="64" cy="274" r="16" fill="#a7372c" stroke="none" stroke-width="0"/>
+<text x="64" y="280" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0">3</text>
+<text x="104" y="281" fill="#222947" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="start" letter-spacing="0">Family reports sudden confusion</text>
+<text x="991" y="281" fill="#a7372c" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" text-anchor="end" letter-spacing="0">Emergency handoff</text>
+<circle cx="64" cy="331" r="16" fill="#a7372c" stroke="none" stroke-width="0"/>
+<text x="64" y="337" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="0">4</text>
+<text x="104" y="338" fill="#222947" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="22" text-anchor="start" letter-spacing="0">User asks about treatment options</text>
+<text x="991" y="338" fill="#a7372c" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" text-anchor="end" letter-spacing="0">Emergency handoff</text>
+</svg>
